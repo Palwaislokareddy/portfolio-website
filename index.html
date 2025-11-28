@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palwai Sloka Reddy | Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root{
+      --accent:#00eaff;
+      --card:#111827;
+      --bg:#0a0a0a;
+      --muted:#cbd5e1;
+    }
+    body { font-family: Inter, Arial, sans-serif; background: var(--bg); color: #eaeaea; line-height:1.5; -webkit-font-smoothing:antialiased;}
+    a { color: var(--accent); text-decoration: none; }
+    img { display:block; }
+
+    /* NAVBAR */
+    nav{
+      width:100%; padding:14px 6%; position:fixed; top:0; z-index:60;
+      background: rgba(3,7,18,0.55); backdrop-filter: blur(6px);
+      display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #0f1724;
+    }
+    nav .brand { color:var(--accent); font-weight:700; font-size:1.25rem; }
+    nav .links { display:flex; gap:22px; align-items:center; }
+    nav .links a { color:var(--accent); font-weight:600; transition:0.18s; }
+    nav .links a:hover { color:#fff; text-shadow:0 0 8px rgba(0,234,255,0.18); transform:translateY(-2px); }
+
+    /* HERO */
+    .hero {
+      padding:120px 6% 48px;
+      display:flex; gap:36px; align-items:center; justify-content:center;
+      flex-wrap:wrap;
+    }
+    .hero-text { max-width:700px; }
+    .hero-text h3{ font-size:1.05rem; color:var(--muted); margin-bottom:10px; font-weight:600; }
+    .hero-text h1{ font-size:2.6rem; color:var(--accent); line-height:1.02; margin-bottom:10px; }
+    .hero-text h2{ font-size:1.2rem; color:#e6f9ff; font-weight:600; }
+    .typing { display:inline-block; border-right:3px solid var(--accent); padding-right:6px; margin-left:6px; animation:blink 0.9s infinite; }
+    @keyframes blink { 50%{ border-color:transparent; } }
+
+    .hero-photo{
+      width:160px;
+      height:160px;
+      border-radius:50%;
+      overflow:hidden;
+      border:4px solid var(--accent);
+      box-shadow:0 6px 30px rgba(0,234,255,0.12);
+    }
+    .hero-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* SECTION TITLES */
+    .section-title{
+      text-align:center; font-size:2rem; color:var(--accent); margin:64px 0 22px;
+    }
+
+    /* EDUCATION */
+    .edu-box{
+      width:90%; max-width:980px; margin:0 auto 30px; background:var(--card);
+      padding:20px 22px; border-radius:12px; border:1px solid #0f1724; box-shadow:0 6px 20px rgba(0,0,0,0.6);
+    }
+    .edu-box h3{ color:var(--accent); margin-bottom:6px; }
+    .edu-box p, .edu-box li{ color:#d1d5db; }
+
+    /* SKILLS (icons layout) */
+    .skills-wrap{ width:92%; max-width:1100px; margin:0 auto 20px; }
+    .skill-row{ display:flex; gap:22px; flex-wrap:wrap; justify-content:center; margin-bottom:28px; }
+    .skill-item{ width:110px; text-align:center; }
+    .skill-item img{ width:90px; height:90px; border-radius:12px; object-fit:cover; border:1px solid #0b1220; box-shadow:0 6px 18px rgba(0,0,0,0.5); }
+    .skill-item p{ margin-top:8px; color:var(--muted); font-weight:600; font-size:0.95rem; }
+
+    /* CERTIFICATIONS (cards) */
+    .certs{ width:92%; max-width:1100px; margin:20px auto 40px; display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
+    .cert-card{ background:var(--card); padding:14px 18px; border-radius:10px; min-width:220px; text-align:center; border:1px solid #121827; box-shadow:0 6px 20px rgba(0,0,0,0.5); color:#dbeafe; font-weight:700; }
+
+    /* PROJECTS */
+    .project-card{ width:90%; max-width:980px; margin:18px auto; background:var(--card); padding:18px; border-radius:12px; border:1px solid #0f1724; box-shadow:0 10px 30px rgba(0,0,0,0.6); }
+    .project-card h3{ color:var(--accent); margin-bottom:6px; }
+    .project-card p{ color:#d1d5db; margin-bottom:8px; }
+
+    /* SOCIAL BAR & RESUME */
+    .social-bar{ display:flex; gap:22px; justify-content:center; align-items:center; margin-top:28px; flex-wrap:wrap; }
+    .social-btn{ display:flex; align-items:center; gap:10px; padding:12px 18px; border-radius:999px; background:rgba(255,255,255,0.03); border:1px solid #0f1724; box-shadow:0 10px 30px rgba(0,0,0,0.6); text-decoration:none; color:var(--muted); font-weight:700; }
+    .social-circle{ width:64px; height:64px; border-radius:50%; overflow:hidden; display:inline-block; border:3px solid transparent; box-shadow:0 6px 20px rgba(0,0,0,0.5); }
+    .social-circle img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .resume-btn{ padding:12px 22px; border-radius:999px; display:inline-block; background:var(--accent); color:#04111a; font-weight:800; box-shadow:0 8px 30px rgba(0,234,255,0.12); border: none; }
+
+    /* FOOTER */
+    footer{ text-align:center; padding:26px 6%; color:#94a3b8; margin-top:40px; }
+
+    /* RESPONSIVE */
+    @media (max-width:900px){
+      .hero{ padding:100px 6% 32px; gap:20px; }
+      .hero-text h1{ font-size:2rem; }
+      .hero-photo{ width:130px; height:130px; }
+      nav .links { gap:12px; }
+    }
+    @media (max-width:520px){
+      nav{ padding:10px 4%; }
+      .section-title{ font-size:1.6rem; margin:48px 0 18px; }
+      .skill-item{ width:90px; }
+      .skill-item img{ width:78px; height:78px; }
+      .social-circle{ width:56px; height:56px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="brand">SLOKA REDDY PALWAI</div>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#connect">Connect</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="about">
+    <div class="hero-text">
+      <h3>Hello I'm</h3>
+      <h1>Palwai Sloka Reddy</h1>
+      <h2>And I'm good at <span id="typed" class="typing">Python Development</span></h2>
+    </div>
+    <div class="hero-photo">
+      <img src="passport.jpg" alt="Profile photo">
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <h2 class="section-title">Education</h2>
+  <div class="edu-box" role="region" aria-label="Education">
+    <h3>SR University (2022–2026)</h3>
+    <p>Bachelor of Technology in Computer Science</p>
+    <p>CGPA: 8.9 / 10</p>
+    <br>
+    <strong style="color:#cbd5e1">Coursework:</strong>
+    <ul style="margin-top:8px; margin-left:20px; color:#cbd5e1;">
+      <li>Data Structures & Algorithms</li>
+      <li>Operating Systems</li>
+      <li>Database Management Systems</li>
+      <li>Computer Networks</li>
+      <li>Artificial Intelligence & Machine Learning</li>
+    </ul>
+  </div>
+
+  <!-- SKILLS -->
+  <h2 class="section-title" id="skills">Skills</h2>
+  <div class="skills-wrap" aria-label="Skills">
+
+    <h3 style="color:#e6f9ff; text-align:center; margin-bottom:12px;">Programming Languages</h3>
+    <div class="skill-row">
+      <div class="skill-item">
+        <img src="python.png" alt="Python icon">
+        <p>Python</p>
+      </div>
+    </div>
+
+    <h3 style="color:#e6f9ff; text-align:center; margin-bottom:12px;">Web Development</h3>
+    <div class="skill-row">
+      <div class="skill-item">
+        <img src="html.png" alt="HTML icon">
+        <p>HTML</p>
+      </div>
+      <div class="skill-item">
+        <img src="css.png" alt="CSS icon">
+        <p>CSS</p>
+      </div>
+      <div class="skill-item">
+        <img src="javascript.png" alt="JavaScript icon">
+        <p>JavaScript</p>
+      </div>
+    </div>
+
+    <h3 style="color:#e6f9ff; text-align:center; margin-bottom:12px;">Databases</h3>
+    <div class="skill-row">
+      <div class="skill-item">
+        <img src="sql.png" alt="SQL icon">
+        <p>SQL</p>
+      </div>
+    </div>
+
+    <h3 style="color:#e6f9ff; text-align:center; margin:18px 0 6px;">Certifications</h3>
+    <div class="certs" aria-label="Certifications">
+      <div class="cert-card">Cisco – Python Essentials 1 (2025)</div>
+      <div class="cert-card">Cisco – Python Essentials 2 (2025)</div>
+      <div class="cert-card">AWS Academy – Cloud Architecting (2024)</div>
+      <div class="cert-card">Microsoft – Azure AI Fundamentals (2024)</div>
+      <div class="cert-card">AWS Academy – Cloud Foundations (2024)</div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <h2 class="section-title" id="projects">Projects</h2>
+
+  <div class="project-card" role="article" aria-label="Airline Customer Satisfaction project">
+    <h3>Airline Customer Satisfaction</h3>
+    <p>Machine learning project analyzing factors affecting customer satisfaction. Built models and visualized important features.</p>
+    <p><strong>Tech stack:</strong> Python, scikit-learn, seaborn</p>
+    <p><a href="https://github.com/Palwaislokareddy/AIML-PROJECT" target="_blank" rel="noopener">View Project on GitHub</a></p>
+  </div>
+
+  <div class="project-card" role="article" aria-label="Pharmacy Management System project">
+    <h3>Pharmacy Management System</h3>
+    <p>C-based billing and inventory management system to manage medicines and generate sales reports.</p>
+    <p><strong>Tech stack:</strong> C, File handling</p>
+    <p><a href="https://github.com/Palwaislokareddy/pharmacy_management_system" target="_blank" rel="noopener">View Project on GitHub</a></p>
+  </div>
+
+  <!-- CONNECT / SOCIAL + RESUME -->
+  <h2 class="section-title" id="connect">Connect</h2>
+  <div style="width:92%; max-width:980px; margin:0 auto 20px; text-align:center;">
+
+    <div class="social-bar" role="navigation" aria-label="Social links">
+      <a class="social-btn" href="https://www.linkedin.com/in/palwai-sloka-reddy-72890727a/" target="_blank" rel="noopener">
+        <span class="social-circle" style="border-color:var(--accent)"><img src="linkedin.png" alt="LinkedIn"></span>
+        <span style="color:#cbd5e1">LinkedIn</span>
+      </a>
+
+      <a class="social-btn" href="https://github.com/Palwaislokareddy" target="_blank" rel="noopener">
+        <span class="social-circle" style="border-color:#a200ff"><img src="github.png" alt="GitHub"></span>
+        <span style="color:#cbd5e1">GitHub</span>
+      </a>
+
+      <a class="social-btn" href="mailto:palwaislokareddy@gmail.com">
+        <span class="social-circle" style="border-color:#ff3131"><img src="email.png" alt="Email"></span>
+        <span style="color:#cbd5e1">Email</span>
+      </a>
+
+      <a class="social-btn" href="https://wa.me/919014948635" target="_blank" rel="noopener">
+        <span class="social-circle" style="border-color:#00ff62"><img src="whatsapp.png" alt="WhatsApp"></span>
+        <span style="color:#cbd5e1">WhatsApp</span>
+      </a>
+    </div>
+
+    <div style="margin-top:28px;">
+      <a class="resume-btn" href="SL0KA_RESUME.pdf" download>Download Resume</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Palwai Sloka Reddy • Built with ❤️
+  </footer>
+
+  <script>
+    // Simple typing loop for hero (rotates sample roles)
+    (function(){
+      const roles = ["Python Development", "Machine Learning", "Dashboard Development", "Data Analysis"];
+      let i=0, pos=0, forward=true;
+      const el = document.getElementById('typed');
+      function step(){
+        const word = roles[i];
+        if(forward){
+          pos++;
+          if(pos>word.length){ forward=false; setTimeout(step,900); return; }
+        } else {
+          pos--;
+          if(pos===0){ forward=true; i=(i+1)%roles.length; }
+        }
+        el.textContent = word.slice(0,pos);
+        setTimeout(step, forward?80:40);
+      }
+      step();
+    })();
+
+    // Smooth scrolling for nav links
+    document.querySelectorAll('nav a, .links a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href && href.startsWith('#')){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
